@@ -6,6 +6,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 class TheLuotAdapter (
     private val dsThe: List<TheLuot>,
+
     private val onChonThe: (String) -> Unit
 ) : RecyclerView.Adapter<TheLuotAdapter.TheViewHolder>() {
     class TheViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -18,8 +19,8 @@ class TheLuotAdapter (
     }
     override fun onBindViewHolder(holder: TheViewHolder, position: Int) {
         val the = dsThe[position]
-        holder.txtDongChinh.text = "${the.maThe_2201} - ${the.hoTen_2201} - ${the.soLuot_2201} lượt"
-        holder.txtDongPhu.text = "Viết tắt: ${the.tenVietTat_2201} | Nhóm: ${the.nhomLuot_2201}"
+        holder.txtDongChinh.text = "${the.maThe_2201} - ${the.hoTen_2201} | Gốc: ${the.soLuot_2201} | Hiện có: ${the.soHienCo_2201}"
+        holder.txtDongPhu.text = "VT: ${the.tenVietTat_2201} | ${the.nhomLuot_2201} | Giảm: ${the.daGiam_2201} | Nhận: ${the.daNhan_2201} | GC: ${the.ghiChuMoiNhat_2201}"
         holder.itemView.setOnClickListener {
             onChonThe(the.maThe_2201)
         }

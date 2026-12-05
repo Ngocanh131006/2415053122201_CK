@@ -33,6 +33,34 @@
         android:paddingBottom="8dp"
         android:text="Chưa chọn thẻ"
         android:textStyle="bold" />
+    <EditText
+        android:id="@+id/edtMaDich"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Mã thẻ đích (vd: T2)" />
+    <EditText
+        android:id="@+id/edtSoXuLy"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Số lượt chuyển (q)"
+        android:inputType="number" />
+    <EditText
+        android:id="@+id/edtGhiChu"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Ghi chú (3-40 ký tự)" />
+    <Button
+        android:id="@+id/btnXuLy"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Chuyển lượt" />
+    <TextView
+        android:id="@+id/txtTong"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="6dp"
+        android:text="Tổng hiện có: 0 | Tổng GD đi: 0"
+        android:textStyle="bold" />
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvThe"
         android:layout_width="match_parent"

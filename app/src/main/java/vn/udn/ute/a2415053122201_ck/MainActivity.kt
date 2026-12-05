@@ -19,6 +19,11 @@ class MainActivity : AppCompatActivity() {
     private lateinit var btnThem: Button
     private lateinit var txtDangChon: TextView
     private lateinit var rvThe: RecyclerView
+    private lateinit var edtMaDich: EditText
+    private lateinit var edtSoXuLy: EditText
+    private lateinit var edtGhiChu: EditText
+    private lateinit var btnXuLy: Button
+    private lateinit var txtTong: TextView
     private val dsThe = mutableListOf<TheLuot>()
     private lateinit var adapter: TheLuotAdapter
     private var soThuTu = 0
@@ -30,6 +35,14 @@ class MainActivity : AppCompatActivity() {
         edtHoTen = findViewById(R.id.edtHoTen)
         edtSoLuot = findViewById(R.id.edtSoLuot)
         btnThem = findViewById(R.id.btnThem)
+        edtMaDich = findViewById(R.id.edtMaDich)
+        edtSoXuLy = findViewById(R.id.edtSoXuLy)
+        edtGhiChu = findViewById(R.id.edtGhiChu)
+        btnXuLy = findViewById(R.id.btnXuLy)
+        txtTong = findViewById(R.id.txtTong)
+        btnXuLy.setOnClickListener {
+            chuyenLuot_2201()
+        }
         txtDangChon = findViewById(R.id.txtDangChon)
         rvThe = findViewById(R.id.rvThe)
         adapter = TheLuotAdapter(dsThe) { maThe ->
@@ -98,6 +111,31 @@ class MainActivity : AppCompatActivity() {
             .setPositiveButton("Đóng", null)
             .show()
     }
-
+    private fun capNhatTong() {
+        val tongHienCo = dsThe.sumOf { it.soHienCo_2201 }
+        val tongGd = dsThe.sumOf { it.soGiaoDichDi_2201 }
+        txtTong.text = "Tổng hiện có: $tongHienCo | Tổng GD đi: $tongGd"
+    }
+    private fun hienThiDangChon(the: TheLuot) {
+        txtDangChon.text = "Đang chọn: ${the.maThe_2201} - ${the.hoTen_2201} | Gốc: ${the.soLuot_2201} | Hiện có: ${the.soHienCo_2201} | Giảm: ${the.daGiam_2201} | Nhận: ${the.daNhan_2201} | GC: ${the.ghiChuMoiNhat_2201}"
+    }
+    private fun chuyenLuot_2201() {
+        val maNguon = maDangChon ?: return
+        val maDich = edtMaDich.text.toString().trim()
+        val q = edtSoXuLy.text.toString().trim().toIntOrNull() ?: return
+        val ghiChu = edtGhiChu.text.toString().trim()
+        val nguon = dsThe.find { it.maThe_2201 == maNguon } ?: return
+        val dich = dsThe.find { it.maThe_2201 == maDich } ?: return
+        nguon.soHienCo_2201 -= (q + 1)
+        nguon.daGiam_2201 += (q + 1)
+        nguon.soGiaoDichDi_2201 += 1
+        nguon.ghiChuMoiNhat_2201 = ghiChu
+        dich.soHienCo_2201 += q
+        dich.daNhan_2201 += q
+        dich.ghiChuMoiNhat_2201 = ghiChu
+        adapter.notifyDataSetChanged()
+        hienThiDangChon(nguon)
+        capNhatTong()
+    }
 
 }

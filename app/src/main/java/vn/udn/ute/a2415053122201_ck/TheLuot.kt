@@ -5,7 +5,12 @@ data class TheLuot (
     val hoTen_2201: String,
     val soLuot_2201: Int,
     val tenVietTat_2201: String,
-    val nhomLuot_2201: String
+    val nhomLuot_2201: String,
+    var soHienCo_2201: Int = soLuot_2201,
+    var daGiam_2201: Int = 0,
+    var daNhan_2201: Int = 0,
+    var soGiaoDichDi_2201: Int = 0,
+    var ghiChuMoiNhat_2201: String = ""
 )
 fun String.chuanHoaTen_2201(): String {
     return this.trim()
