@@ -82,6 +82,22 @@ class MainActivity : AppCompatActivity() {
         edtSoLuot.error = null
     }
     private fun xuLyChonThe(maThe: String) {
+        val the = dsThe.find { it.maThe_2201 == maThe } ?: return
+        maDangChon = the.maThe_2201
+        txtDangChon.text = "Đang chọn: ${the.maThe_2201} - ${the.hoTen_2201} (${the.soLuot_2201} lượt)"
+        val noiDung = """
+            Mã thẻ: ${the.maThe_2201}
+            Họ tên: ${the.hoTen_2201}
+            Lượt gốc: ${the.soLuot_2201}
+            Tên viết tắt: ${the.tenVietTat_2201}
+            Nhóm phân loại: ${the.nhomLuot_2201}
+        """.trimIndent()
+        AlertDialog.Builder(this)
+            .setTitle("Chi tiết thẻ ${the.maThe_2201}")
+            .setMessage(noiDung)
+            .setPositiveButton("Đóng", null)
+            .show()
     }
+
 
 }
